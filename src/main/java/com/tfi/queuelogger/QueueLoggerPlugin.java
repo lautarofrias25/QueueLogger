@@ -1,17 +1,28 @@
 package com.tfi.queuelogger;
 
+import com.tfi.queuelogger.listeners.QuitListener;
+import com.tfi.queuelogger.listeners.JoinListener;
+import com.tfi.queuelogger.listeners.PreLoginListener;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class QueueLoggerPlugin extends JavaPlugin {
+
+public class QueueLoggerPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
+        try {
+            QueueLogger.init(this);
+        } catch (Exception e) {
+            getLogger().severe("No se pudo inicializar el logger");
+            e.printStackTrace();
+        }
 
-    }
 
-    @Override
-    public void onDisable() {
-        // Plugin shutdown logic
+        getServer().getPluginManager().registerEvents(new PreLoginListener(), this);
+        getServer().getPluginManager().registerEvents(new JoinListener(), this);
+        getServer().getPluginManager().registerEvents(new QuitListener(), this);
+
+
+        getLogger().info("QueueLogger habilitado con sistema de cola");
     }
 }
